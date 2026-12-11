@@ -118,6 +118,9 @@ export function ClientPage({ navigate }: { navigate: (route: Route) => void }) {
             Undo
           </Button>
         </div>
+        <p className="fineprint">
+          If a new tab is blocked, <a href={url} target="_blank" rel="noreferrer">open this address directly</a>.
+        </p>
       </Card>
 
       <Card title="Java Edition" subtitle="Java versions still run in their own window.">

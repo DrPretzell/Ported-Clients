@@ -8,6 +8,9 @@
 
 export const DEFAULT_CLIENT_URL = "https://drpretzell.github.io/Ported-Clients/client/client.html";
 
+/** The old default. A saved copy must follow the default, not pin the old page. */
+const LEGACY_CLIENT_URL = "https://drpretzell.github.io/pretzel-client/client.html";
+
 const STORAGE_KEY = "oneclient.clientUrl.v1";
 
 /** Only http(s) addresses open; anything else falls back to the shipped one. */
@@ -26,7 +29,12 @@ export function normalizeClientUrl(value: unknown): string {
 
 export function readClientUrl(): string {
   try {
-    return normalizeClientUrl(localStorage.getItem(STORAGE_KEY));
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved && normalizeClientUrl(saved) === LEGACY_CLIENT_URL) {
+      localStorage.removeItem(STORAGE_KEY);
+      return DEFAULT_CLIENT_URL;
+    }
+    return normalizeClientUrl(saved);
   } catch {
     return DEFAULT_CLIENT_URL;
   }
