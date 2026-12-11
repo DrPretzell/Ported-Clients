@@ -158,7 +158,7 @@ fall back to generated art so the layout still has artwork.
 | `web/src/components/AuthScreen.tsx` | The login gate: Offline client, Microsoft account, Login and Register. |
 | `web/public/brand/` | OneClient's mark, wordmark, Steve/Alex bodies and home art from the Rust source. |
 | `web/public/fonts/` | Poppins and JetBrains Mono from the Rust source. |
-| `test/unit/` | 152 offline tests for the ported engine, ZIP reader, shortcuts, instance discovery, the account migration and registration race, offline UUIDs, password hashing and strength, engine host, Java selection, Wardrobe staging, version art, the browser client address and mod-name guards. |
+| `test/unit/` | 153 offline tests for the ported engine, ZIP reader, shortcuts, instance discovery, the account migration and registration race, offline UUIDs, password hashing and strength, engine host, Java selection, Wardrobe staging, version art, the browser client address and mod-name guards. |
 
 ## Commands
 
@@ -166,7 +166,7 @@ fall back to generated art so the layout still has artwork.
 bun run dev        # build + bridge at 127.0.0.1:5177 and open the browser
 bun run build      # web/dist
 bun run typecheck  # tsc --noEmit
-bun test           # 152 offline tests
+bun test           # 153 offline tests
 bun run test:live  # real Mojang/Fabric metadata (needs network)
 ```
 
