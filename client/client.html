@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pretzel Client — Modded Build</title>
+<link rel="icon" type="image/webp" href="assets/logos/app-icon.webp">
+<meta name="theme-color" content="#F2B84B">
+<meta name="description" content="Pretzel Client - the browser Minecraft 1.21.11 client.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pretzel Client">
+<meta property="og:title" content="Pretzel Client - Modded 1.21.11">
+<meta property="og:description" content="Play Minecraft 1.21.11 in the browser, straight from the Pretzel launchpad.">
+<meta property="og:url" content="https://drpretzell.github.io/pretzel-client/client.html">
+<meta property="og:image" content="https://drpretzell.github.io/assets/logos/app-icon.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+html, body { margin: 0; padding: 0; height: 100%; background: #07070b; color: #e8e8ee; overflow: hidden; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+#gameCanvas { display: none; width: 100vw; height: 100vh; }
+body.playing #gameCanvas { display: block; }
+body.playing #boot { display: none; }
+#boot { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; box-sizing: border-box;
+  background: linear-gradient(180deg, rgba(7,7,11,.55), rgba(7,7,11,.88)), url('assets/art/christmas-bg.webp') center / cover no-repeat, #07070b; }
+#logo { width: clamp(210px, 30vw, 330px); height: auto; padding: 9px 13px; border-radius: 16px; background: #fff;
+  border: 2px solid #0a0a0d; box-shadow: 0 10px 34px rgba(0,0,0,.55), 0 0 0 2px rgba(255,255,255,.08); }
+#status { display: flex; align-items: center; gap: 9px; font-size: 15px; letter-spacing: .04em; min-height: 20px; color: #e8c46a; }
+#status .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; animation: pulse 1.3s ease-in-out infinite; }
+#status.is-ready { color: #4fdc82; } #status.is-ready .dot { animation: none; }
+#status.is-offline { color: #ff5a5a; } #status.is-offline .dot { animation: none; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .28; } }
+.bar { position: relative; width: min(560px, 74vw); height: 7px; border-radius: 4px; background: #171a1d; box-shadow: inset 0 1px 2px rgba(0,0,0,.7); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0%; border-radius: 4px; background: linear-gradient(90deg, #1e9e58, #4fdc82 65%, #9ff7bd); box-shadow: 0 0 14px rgba(79,220,130,.55); transition: width .18s linear; }
+.barrow { width: min(560px, 74vw); display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 11.5px; letter-spacing: .08em; color: #6f7a73; text-transform: uppercase; }
+#pct { color: #6fe09b; font-variant-numeric: tabular-nums; }
+#phase { min-height: 34px; font-size: 12.5px; color: #8b93a0; text-align: center; max-width: 72ch; line-height: 1.55; }
+#phase b { color: #c9d1da; font-weight: 600; }
+#retry { display: none; margin-top: 2px; padding: 8px 18px; border: 1px solid #3a3f46; border-radius: 6px; background: #14161a; color: #d7dde4; font: inherit; font-size: 12.5px; letter-spacing: .06em; cursor: pointer; }
+#retry:hover { border-color: #4fdc82; color: #9ff7bd; }
+#errDetail { display: none; width: min(760px, 86vw); max-height: 32vh; overflow: auto; margin: 0; padding: 12px 14px; border: 1px solid #4a2020; border-radius: 6px; background: #150f0f; color: #ffb4b4; font-size: 11.5px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; text-align: left; }
+#tip { position: fixed; left: 0; right: 0; bottom: 22px; text-align: center; font-size: 12.5px; color: #6a6a78; padding: 0 24px; }
+#tip b { color: #c9a15a; font-weight: 600; }
+:root { --gold-rgb: 242, 184, 75; --gold-soft: #ffe08a; }
+#musicBtn { position: fixed; right: 14px; bottom: 14px; z-index: 145; width: auto; height: 36px; padding: 0 12px;
+  display: flex; align-items: center; gap: 7px; border-radius: 9px; border: 1px solid #2b2f37; background: #0d1016; color: #c9a15a;
+  font: 14px/1 "Cascadia Mono", ui-monospace, monospace; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+#musicBtn .music-label { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+#musicBtn:hover { border-color: rgba(var(--gold-rgb), .55); color: var(--gold-soft); }
+#musicBtn.on { color: var(--gold-soft); border-color: rgba(var(--gold-rgb), .6); background: rgba(var(--gold-rgb), .14); }
+</style>
+</head>
+<body>
+<div id="boot">
+  <img id="logo" src="assets/logos/pretzel-christmas.webp?v=20261202a" alt="Pretzel Client">
+  <div id="status"><span class="dot"></span><span id="statusText">Loading modded client…</span></div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="barrow"><span id="phaseLabel">Modded client</span><span id="pct">0%</span></div>
+  <div id="phase">The launcher now boots the modded client. The vanilla prebuilt is not used.</div>
+  <button id="retry" type="button">Retry</button>
+  <pre id="errDetail"></pre>
+</div>
+<canvas id="gameCanvas" width="1280" height="720"></canvas>
+<button id="musicBtn" type="button" title="Music" aria-label="Music" aria-pressed="false">&#9834;</button>
+<script src="launcher/pixel-icons.js?v=20261122d"></script>
+<script src="launcher/mod-storage.js?v=20261202a"></script>
+<script src="launcher/socials.js?v=20261122f"></script>
+<script src="launcher/messages.js?v=20261122d"></script>
+<script src="launcher/themes.js?v=20261202a"></script>
+<script src="launcher/java-pack.js?v=20261202a"></script>
+<script src="hub.js?v=20261202f"></script>
+<script src="music.js?v=20261206f"></script>
+<script src="client-loader.js?v=local-20261202e"></script>
+</body>
+</html>

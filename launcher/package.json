@@ -1,0 +1,31 @@
+{
+  "name": "oneclient-web",
+  "version": "2.11.0",
+  "private": true,
+  "type": "module",
+  "description": "OneClient for the browser: Java Edition through a local bridge, with Microsoft and offline accounts.",
+  "scripts": {
+    "build": "bun run build.ts",
+    "dev": "bun run build && bun run open",
+    "start": "bun run open",
+    "open": "bun server/open-client.js",
+    "serve:static": "bun run build && bun run server/static.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "bun test test/unit",
+    "test:live": "ONECLIENT_LIVE=1 bun test test/live"
+  },
+  "engines": {
+    "bun": ">=1.1"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "skinview3d": "^3.4.2",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

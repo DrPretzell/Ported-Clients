@@ -1,0 +1,11 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "oneclient.cosmetics.mixin",
+  "plugin": "oneclient.cosmetics.mixin.OneClientMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "client": ["SkinManagerMixin", "AbstractClientPlayerMixin", "NamedClientPlayerMixin"],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

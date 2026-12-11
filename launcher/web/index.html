@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a1746" />
+    <meta
+      name="description"
+      content="OneClient for the browser: Java Edition through a local bridge, with Microsoft and offline accounts."
+    />
+    <title>OneClient</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot-splash">
+        <img class="boot-bg" src="/brand/home.jpg" alt="" />
+        <div class="boot-scrim"></div>
+        <div class="boot-content">
+          <div class="boot-brand">
+            <img class="boot-mark" src="/brand/oneclient-mark.svg" alt="" />
+            <img class="boot-wordmark" src="/brand/oneclient-wordmark.svg" alt="OneClient" />
+          </div>
+          <div class="boot-tag">Minecraft: Java Edition · Browser client</div>
+          <div class="boot-progress" role="progressbar" aria-label="Starting OneClient"><span></span></div>
+          <div class="boot-row">
+            <span class="boot-sub">Starting the launcher</span>
+            <span class="boot-build">v2.11.0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <noscript>
+      <div class="boot-splash">
+        <div class="boot-name">OneClient</div>
+        <p>OneClient needs JavaScript to run. Enable it and reload this page.</p>
+      </div>
+    </noscript>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
